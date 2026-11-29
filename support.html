@@ -54,8 +54,8 @@
 					<li>Install the plugin.</li>
 					<li>In Stream Deck, open the profile selector and choose <strong>Games</strong>.</li>
 					<li>
-						If the profile is not listed, import it from
-						<code>com.frmjar.gamelauncher.sdPlugin\profiles\Games.streamDeckProfile</code>.
+						If the profile is not listed, import the matching profile from the plugin's
+						<code>profiles</code> folder.
 					</li>
 					<li>The keys fill themselves with the detected games.</li>
 				</ol>
@@ -100,7 +100,7 @@
 				</details>
 
 				<details>
-					<summary>I have more than 12 games</summary>
+					<summary>I have more games than keys</summary>
 					<p>
 						The profile adds pages automatically. Use the <strong>More games</strong> key on
 						page 1, and <strong>Back</strong> to return. Pinned games stay pinned across pages.
@@ -108,10 +108,17 @@
 				</details>
 
 				<details>
+					<summary>The profile does not switch after launching</summary>
+					<p>
+						Choose the profile again in <strong>After launch</strong>, restart Stream Deck
+						once and test. If it still fails, try another profile.
+					</p>
+				</details>
+
+				<details>
 					<summary>The plugin does not appear in Stream Deck</summary>
 					<p>
-						Restart Stream Deck. If you installed manually, make sure the folder ends in
-						<code>.sdPlugin</code> and contains <code>manifest.json</code>.
+						Restart Stream Deck and reinstall the plugin from Marketplace.
 					</p>
 				</details>
 			</section>
