@@ -38,6 +38,6 @@ and the store the game comes from.
 
 Open an issue at
 <https://github.com/frmjar/streamdeck-gamelauncher-site/issues> or email
-frmanzanares@hotmail.com.
+frmjar@gmail.com.
 
 Do not include game saves or personal files; the log is enough.

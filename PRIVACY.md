@@ -59,4 +59,4 @@ a new effective date.
 
 ## Contact
 
-Questions about this policy: frmanzanares@hotmail.com
+Questions about this policy: frmjar@gmail.com
