@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Support — Game Launcher for Stream Deck</title>
+		<meta name="description" content="Support, requirements and troubleshooting for the Game Launcher Stream Deck plugin." />
+		<link rel="icon" href="app-icon.png" />
+		<link rel="stylesheet" href="styles.css" />
+	</head>
+	<body>
+		<div class="wrap">
+			<header class="site">
+				<a class="brand" href="index.html">
+					<img src="app-icon.png" alt="" width="48" height="48" />
+					Game Launcher
+				</a>
+				<nav>
+					<a href="index.html">Home</a>
+					<a href="support.html" aria-current="page">Support</a>
+					<a href="privacy.html">Privacy</a>
+				</nav>
+			</header>
+
+			<div class="hero">
+				<div class="kicker">Help</div>
+				<h1>Support</h1>
+				<p class="lead">
+					Requirements, quick start and solutions to the most common problems.
+				</p>
+			</div>
+
+			<section>
+				<h2>Requirements</h2>
+				<ul>
+					<li>Windows 10 or 11.</li>
+					<li>Stream Deck 7.1 or later.</li>
+					<li>PowerShell 5.1, included with Windows.</li>
+				</ul>
+				<p>
+					If you use a CORSAIR GALLEON 100 SD, the device must be in <strong>Stream Deck
+					mode</strong> (the Elgato app open and managing the keys).
+				</p>
+			</section>
+
+			<section>
+				<h2>Quick start</h2>
+				<ol>
+					<li>Install the plugin.</li>
+					<li>In Stream Deck, open the profile selector and choose <strong>Games</strong>.</li>
+					<li>
+						If the profile is not listed, import it from
+						<code>com.frmjar.gamelauncher.sdPlugin\profiles\Games.streamDeckProfile</code>.
+					</li>
+					<li>The 12 keys fill themselves with the detected games.</li>
+				</ol>
+			</section>
+
+			<section id="troubleshooting">
+				<h2>Common issues</h2>
+
+				<details>
+					<summary>No games found</summary>
+					<p>
+						Press <strong>Rescan games</strong> in the property inspector. Games stored on a
+						disconnected external drive are not detected. If a game is from an unsupported
+						store, add it manually with <strong>+ Add .exe or shortcut</strong>.
+					</p>
+				</details>
+
+				<details>
+					<summary>A game does not launch</summary>
+					<p>
+						Use <strong>Open</strong> in the property inspector to test it. Some games must
+						start through their launcher (Steam, Epic, Ubisoft…); in that case add the launcher
+						shortcut manually.
+					</p>
+				</details>
+
+				<details>
+					<summary>The property inspector is blank</summary>
+					<p>
+						Restart Stream Deck and check the log at
+						<code>%APPDATA%\Elgato\StreamDeck\logs\com.frmjar.gamelauncher0.log</code>. The
+						plugin also writes runtime logs in its own <code>logs</code> folder.
+					</p>
+				</details>
+
+				<details>
+					<summary>A game is missing from the list</summary>
+					<p>
+						Press the rescan button. If it is still missing, add it with
+						<strong>+ Add .exe or shortcut</strong>. Games on a disconnected drive are skipped.
+					</p>
+				</details>
+
+				<details>
+					<summary>I have more than 12 games</summary>
+					<p>
+						The profile adds pages automatically. Use the <strong>More games</strong> key on
+						page 1, and <strong>Back</strong> to return. Pinned games stay pinned across pages.
+					</p>
+				</details>
+
+				<details>
+					<summary>The plugin does not appear in Stream Deck</summary>
+					<p>
+						Restart Stream Deck. If you installed manually, make sure the folder ends in
+						<code>.sdPlugin</code> and contains <code>manifest.json</code>.
+					</p>
+				</details>
+			</section>
+
+			<section id="reporting">
+				<h2>Report a problem</h2>
+				<p>Include the following so the issue can be reproduced:</p>
+				<ul>
+					<li>Stream Deck version and device model.</li>
+					<li>Windows version.</li>
+					<li>The plugin log from <code>%APPDATA%\Elgato\StreamDeck\logs\</code>.</li>
+					<li>The store the game comes from.</li>
+					<li>What you expected to happen and what happened instead.</li>
+				</ul>
+				<p>
+					Open an issue at
+					<a href="https://github.com/frmjar/streamdeck-gamelauncher-site/issues" rel="noopener">
+						github.com/frmjar/streamdeck-gamelauncher-site/issues</a
+					>
+					or send an email to
+					<a href="mailto:frmanzanares@hotmail.com">frmanzanares@hotmail.com</a>.
+				</p>
+				<div class="note">
+					Please do not include personal files or game saves. The log file is enough.
+				</div>
+			</section>
+
+			<footer>
+				<p>© 2026 frmjar. Game Launcher is a plugin for Elgato Stream Deck.</p>
+				<p>Not affiliated with or endorsed by Elgato or CORSAIR.</p>
+			</footer>
+		</div>
+	</body>
+</html>

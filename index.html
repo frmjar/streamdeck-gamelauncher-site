@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Game Launcher for Stream Deck</title>
+		<meta name="description" content="Game Launcher is a Stream Deck plugin that detects installed games and fills a 12-key profile automatically." />
+		<link rel="icon" href="app-icon.png" />
+		<link rel="stylesheet" href="styles.css" />
+	</head>
+	<body>
+		<div class="wrap">
+			<header class="site">
+				<a class="brand" href="index.html">
+					<img src="app-icon.png" alt="" width="48" height="48" />
+					Game Launcher
+				</a>
+				<nav>
+					<a href="index.html" aria-current="page">Home</a>
+					<a href="support.html">Support</a>
+					<a href="privacy.html">Privacy</a>
+				</nav>
+			</header>
+
+			<div class="hero">
+				<div class="kicker">Stream Deck plugin</div>
+				<h1>Every installed game.<br />One key.</h1>
+				<p class="lead">
+					Game Launcher detects the games installed on your PC and fills a 12-key Stream Deck
+					profile automatically, one game per key, with no manual setup.
+				</p>
+				<div class="links">
+					<a class="button primary" href="support.html">Get support</a>
+					<a class="button" href="privacy.html">Privacy policy</a>
+					<a class="button" href="support.html#reporting">Report a problem</a>
+				</div>
+			</div>
+
+			<section id="features">
+				<h2>What it does</h2>
+				<ul>
+					<li>
+						Detects games from Steam (including libraries on other drives), Epic Games, GOG,
+						Ubisoft Connect, EA App, Battle.net, Riot Games and Xbox / Game Pass.
+					</li>
+					<li>
+						Fills a 12-key profile automatically. If there are more than 12 games, it adds
+						pages with Back and More games keys.
+					</li>
+					<li>
+						Keeps each game in a stable position: a new install takes the next free key
+						without moving the existing ones.
+					</li>
+					<li>
+						Lets you pin any game to any key; the rest stay on automatic assignment.
+					</li>
+					<li>
+						Includes search, store filters, an Open button to test a game and manual
+						<code>.exe</code> or shortcut support.
+					</li>
+					<li>
+						Rescans the library when the profile becomes visible, so newly installed games
+						show up on their own.
+					</li>
+					<li>
+						Works with any Stream Deck. The bundled profile is designed for 12 keys, such as
+						the CORSAIR GALLEON 100 SD in Stream Deck mode.
+					</li>
+				</ul>
+			</section>
+
+			<section id="requirements">
+				<h2>Requirements</h2>
+				<ul>
+					<li>Windows 10 or 11.</li>
+					<li>Stream Deck 7.1 or later.</li>
+					<li>PowerShell 5.1, included with Windows.</li>
+				</ul>
+				<div class="note">
+					Everything runs locally. There is no account, API key, analytics or telemetry.
+					Steam cover art is downloaded from the public Steam CDN and cached on your PC.
+				</div>
+			</section>
+
+			<footer>
+				<p>© 2026 frmjar. Game Launcher is a plugin for Elgato Stream Deck.</p>
+				<p>Not affiliated with or endorsed by Elgato or CORSAIR.</p>
+			</footer>
+		</div>
+	</body>
+</html>
