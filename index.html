@@ -36,6 +36,20 @@
 				</div>
 			</div>
 
+			<section id="screenshots">
+				<h2>Screenshots</h2>
+				<div class="shots">
+					<figure>
+						<img src="docs/panel.png" alt="Game Launcher property inspector with the After launch setting" />
+						<figcaption>The property inspector, including After launch.</figcaption>
+					</figure>
+					<figure>
+						<img src="docs/teclas.png" alt="Game Launcher keys with detected games" />
+						<figcaption>Detected games on the Stream Deck keys.</figcaption>
+					</figure>
+				</div>
+			</section>
+
 			<section id="features">
 				<h2>What it does</h2>
 				<ul>
@@ -85,9 +99,89 @@
 				</div>
 			</section>
 
+			<section id="install">
+				<h2>Install</h2>
+				<ol>
+					<li>Install the plugin from Marketplace or double-click the <code>.streamDeckPlugin</code> file.</li>
+					<li>Open Stream Deck and choose the <strong>Games</strong> profile.</li>
+					<li>The keys fill themselves. Press a game key to launch it.</li>
+				</ol>
+				<p>
+					If the profile does not appear, import the matching file from the plugin's
+					<code>profiles</code> folder: <code>Games</code> (Galleon),
+					<code>Games-StreamDeck</code>, <code>Games-Mini</code>, <code>Games-XL</code>,
+					<code>Games-Plus</code>, <code>Games-Neo</code>, <code>Games-Studio</code> or
+					<code>Games-PlusXL</code>.
+				</p>
+				<p>
+					The <strong>Launch game</strong> action is also in the actions panel if you want
+					to add a manual key or use the plugin in another profile.
+				</p>
+			</section>
+
+			<section id="panel">
+				<h2>Using the property inspector</h2>
+				<ul>
+					<li><strong>Automatic key N</strong>: the key shows slot N and the library assigns the game.</li>
+					<li><strong>Assign / pin</strong>: click a game to pin it to the key. It shows as <code>PINNED</code>.</li>
+					<li><strong>Back to automatic</strong>: removes the pinned game and returns the key to its slot.</li>
+					<li><strong>Search and filters</strong>: filter by name or by store.</li>
+					<li><strong>Open</strong>: launches the game now to test it.</li>
+					<li><strong>Rescan games</strong>: scans every store again.</li>
+					<li><strong>Add .exe or shortcut</strong>: adds a game the scanner did not find and pins it.</li>
+					<li><strong>After launch</strong>: optional profile and page to activate when the game launches. See below.</li>
+				</ul>
+
+				<h3>Switch to another profile after launching</h3>
+				<p>
+					Useful when most games share one in-game profile (with its own dials). The setting
+					is per key: choose the same profile on every game key if they share it.
+				</p>
+				<ul>
+					<li>Choose the profile in <strong>After launch</strong>. <strong>Page</strong> selects the page, or <strong>Last used</strong> keeps it.</li>
+					<li>The list shows the profiles of the same device. Profiles linked to another plugin cannot be selected.</li>
+					<li>The first time, the plugin links the profile to Game Launcher so Stream Deck allows the switch. If it does not switch, restart Stream Deck once.</li>
+					<li>A linked <strong>Smart Profile</strong> stops switching automatically with its app; <strong>Unlink</strong> restores it.</li>
+				</ul>
+				<p>The switch only happens when the game is launched from the Stream Deck.</p>
+
+				<h3>More games than keys</h3>
+				<ul>
+					<li><strong>Page 1</strong>: every key except the bottom-right one, plus <strong>More games</strong>.</li>
+					<li><strong>Last page</strong>: games plus <strong>Back</strong> on the bottom-left.</li>
+					<li><strong>More pages</strong>: <strong>Back</strong> and <strong>More games</strong> on the bottom corners.</li>
+					<li>Pinning a game to a navigation key stops that key navigating; <strong>Back to automatic</strong> restores it.</li>
+				</ul>
+			</section>
+
+			<section id="troubleshooting">
+				<h2>Troubleshooting</h2>
+				<ul>
+					<li><strong>Plugin does not appear</strong>: restart Stream Deck.</li>
+					<li><strong>Panel is blank</strong>: restart Stream Deck; if it persists, check the plugin log.</li>
+					<li><strong>A game is missing</strong>: press rescan. Disconnected drives are not scanned. Add it with <strong>+ Add</strong>.</li>
+					<li><strong>A game does not launch</strong>: try <strong>Open</strong>; some games need their launcher. Add the shortcut manually.</li>
+					<li><strong>Icon or cover missing</strong>: reopen the profile; if it persists, report it.</li>
+					<li><strong>Page navigation missing</strong>: it only appears when there are more games than keys.</li>
+					<li><strong>Profile does not switch</strong>: pick it again in <strong>After launch</strong>, restart Stream Deck once and test. If it still fails, try another profile.</li>
+				</ul>
+			</section>
+
+			<section id="notes">
+				<h2>Notes</h2>
+				<ul>
+					<li>The plugin only launches games; it does not modify them.</li>
+					<li>The plugin does not change the dials: the target profile uses whatever dial actions you configured there.</li>
+					<li>Uninstalling the plugin does not delete the linked profiles. Use <strong>Unlink</strong> if you want to remove the mark from a profile.</li>
+					<li>Profiles cover every hardware keypad model. Stream Deck Mobile, Virtual Stream Deck and Pedal use variable or non-key layouts; add the <strong>Launch game</strong> action manually.</li>
+					<li>Tested with Stream Deck 7.6.1 and the Galleon 100 SD; profiles for the rest of the keypad models are included.</li>
+				</ul>
+			</section>
+
 			<footer>
 				<p>© 2026 frmjar. Game Launcher is a plugin for Elgato Stream Deck.</p>
 				<p>Not affiliated with or endorsed by Elgato or CORSAIR.</p>
+				<p><a href="privacy.html">Privacy policy</a> · <a href="support.html">Support</a></p>
 			</footer>
 		</div>
 	</body>
