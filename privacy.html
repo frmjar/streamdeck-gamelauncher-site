@@ -46,8 +46,22 @@
 					<li>Windows registry keys used by those stores.</li>
 					<li>Executable and shortcut paths you select manually.</li>
 				</ul>
-				<p>This information stays on your device. It is stored only in:</p>
+				<p>This information stays on your device. The plugin's own data is stored only in:</p>
 				<p><code>%LOCALAPPDATA%\GameLauncherSD\</code></p>
+			</section>
+
+			<section>
+				<h2>Stream Deck profile switching</h2>
+				<p>
+					If you choose a profile in the <strong>After launch</strong> setting, the plugin
+					writes <code>InstalledByPluginUUID</code> to that profile's
+					<code>manifest.json</code> under
+					<code>%APPDATA%\Elgato\StreamDeck\ProfilesV3</code>. Stream Deck requires this
+					mark before a plugin can activate a profile. The plugin only reads the profile
+					metadata needed to list and switch (name, pages, device and ownership); it does
+					not read your keys, icons or settings, and nothing is sent off the device. Use
+					<strong>Unlink</strong> in the property inspector to remove the mark.
+				</p>
 			</section>
 
 			<section>
@@ -62,9 +76,14 @@
 
 			<section>
 				<h2>Data deletion</h2>
-				<p>Delete the folder below to remove every file the plugin has stored:</p>
+				<p>Delete the folder below to remove the plugin's own files:</p>
 				<p><code>%LOCALAPPDATA%\GameLauncherSD\</code></p>
 				<p>The plugin rebuilds its cache the next time it scans.</p>
+				<p>
+					The profile mark described above is not inside that folder. Remove it with
+					<strong>Unlink</strong> before deleting the folder if you want to undo every
+					trace.
+				</p>
 			</section>
 
 			<section>
