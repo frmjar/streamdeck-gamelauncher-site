@@ -59,6 +59,11 @@
 					</li>
 					<li>The keys fill themselves with the detected games.</li>
 				</ol>
+				<p>
+					On devices with a dial screen (Galleon 100 SD, Stream Deck + and + XL), the
+					<strong>Games</strong> profile also shows one game at a time on the dial screen.
+					Rotate a dial to browse and press or tap to launch.
+				</p>
 			</section>
 
 			<section id="troubleshooting">
@@ -96,6 +101,17 @@
 					<p>
 						Press the rescan button. If it is still missing, add it with
 						<strong>+ Add .exe or shortcut</strong>. Games on a disconnected drive are skipped.
+						If there are more games than keys, the game may be on another page behind
+						<strong>More games</strong>.
+					</p>
+				</details>
+
+				<details>
+					<summary>A key never gets a game</summary>
+					<p>
+						The key already holds another action, such as Home, a Multi Action, a folder or
+						an action from another plugin. Game Launcher detects those keys and leaves them
+						untouched automatically; it does not replace other actions.
 					</p>
 				</details>
 
@@ -108,10 +124,38 @@
 				</details>
 
 				<details>
+					<summary>The dial screen shows no game</summary>
+					<p>
+						Import the updated <strong>Games</strong> profile for your device, or drag the
+						<strong>Game dial</strong> action onto each dial. The dial screen shows the
+						current game with its cover or main image; rotate a dial to browse and press or
+						tap to launch.
+					</p>
+				</details>
+
+				<details>
+					<summary>An icon or cover is missing</summary>
+					<p>
+						Delete <code>%LOCALAPPDATA%\GameLauncherSD\artwork</code> and reopen the profile.
+						New Steam releases use the artwork from the local Steam library cache until
+						Steam publishes it.
+					</p>
+				</details>
+
+				<details>
 					<summary>The profile does not switch after launching</summary>
 					<p>
 						Choose the profile again in <strong>After launch</strong>, restart Stream Deck
 						once and test. If it still fails, try another profile.
+					</p>
+				</details>
+
+				<details>
+					<summary>PowerShell is blocked</summary>
+					<p>
+						A group policy can stop the registry scan and the native file picker. Steam,
+						Epic Games and Riot Games keep working; for other stores, add the game manually
+						if the picker is also blocked.
 					</p>
 				</details>
 

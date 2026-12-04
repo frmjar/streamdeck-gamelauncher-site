@@ -4,7 +4,7 @@
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<title>Game Launcher for Stream Deck</title>
-		<meta name="description" content="Game Launcher is a Stream Deck plugin that detects installed games and fills a Stream Deck profile automatically." />
+		<meta name="description" content="Game Launcher is a Stream Deck plugin that detects installed games and fills a Stream Deck profile automatically, including the dial screen on Stream Deck +, + XL and Galleon 100 SD." />
 		<link rel="icon" href="app-icon.png" />
 		<link rel="stylesheet" href="styles.css" />
 	</head>
@@ -27,7 +27,8 @@
 				<h1>Every installed game.<br />One key.</h1>
 				<p class="lead">
 					Game Launcher detects the games installed on your PC and fills a Stream Deck
-					profile automatically, one game per key, with no manual setup.
+					profile automatically, one game per key, with no manual setup. On Stream Deck +,
+					+ XL and Galleon 100 SD, the dial screen shows the current game's cover.
 				</p>
 				<div class="links">
 					<a class="button primary" href="support.html">Get support</a>
@@ -62,14 +63,21 @@
 						games than keys, it adds pages with Back and More games keys.
 					</li>
 					<li>
-						Keeps a stable order: a new install takes the next free key.
+						Finds covers for games from other stores by searching Steam's public catalog by
+						name, with the game icon as fallback. New Steam releases use the local Steam
+						library cache when Steam has not published the artwork yet.
+					</li>
+					<li>
+						Keeps a stable order: a new install takes the next free key. Keys used
+						by other actions (Home, Multi Action, folders, other plugins) are
+						reserved automatically.
 					</li>
 					<li>
 						Lets you pin any game to any key; the rest stay on automatic assignment.
 					</li>
 					<li>
-						Includes search, store filters, an Open button to test a game and manual
-						<code>.exe</code> or shortcut support.
+						Includes search, store filters, an Open button to test a game, manual
+						<code>.exe</code> or shortcut support and a remove button for manual games.
 					</li>
 					<li>
 						Rescans the library when the profile becomes visible, so newly installed games
@@ -83,6 +91,11 @@
 						Optionally, a game key can switch to another profile and page after launching.
 						This lets many games share one in-game layout, with its own dials.
 					</li>
+					<li>
+						On devices with a dial screen (Galleon 100 SD, Stream Deck + and + XL), shows one
+						game at a time across the whole screen with its cover or main image. Rotate a
+						dial to browse and press or tap to launch.
+					</li>
 				</ul>
 			</section>
 
@@ -95,7 +108,7 @@
 				</ul>
 				<div class="note">
 					Everything runs locally. There is no account, API key, analytics or telemetry.
-					Steam cover art is downloaded from the public Steam CDN and cached on your PC.
+					Cover art is looked up in Steam's public catalog and CDN, then cached on your PC.
 				</div>
 			</section>
 
@@ -114,8 +127,9 @@
 					<code>Games-PlusXL</code>.
 				</p>
 				<p>
-					The <strong>Launch game</strong> action is also in the actions panel if you want
-					to add a manual key or use the plugin in another profile.
+					The <strong>Launch game</strong> and <strong>Game dial</strong> actions are also in
+					the actions panel if you want to add a manual key or use the plugin in another
+					profile.
 				</p>
 			</section>
 
@@ -129,6 +143,7 @@
 					<li><strong>Open</strong>: launches the game now to test it.</li>
 					<li><strong>Rescan games</strong>: scans every store again.</li>
 					<li><strong>Add .exe or shortcut</strong>: adds a game the scanner did not find and pins it.</li>
+					<li><strong>Remove a manual game</strong>: each manually added game has an <strong>×</strong> in the list; click it and confirm to remove it from the library.</li>
 					<li><strong>After launch</strong>: optional profile and page to activate when the game launches. See below.</li>
 				</ul>
 
@@ -151,7 +166,32 @@
 					<li><strong>Last page</strong>: games plus <strong>Back</strong> on the bottom-left.</li>
 					<li><strong>More pages</strong>: <strong>Back</strong> and <strong>More games</strong> on the bottom corners.</li>
 					<li>Pinning a game to a navigation key stops that key navigating; <strong>Back to automatic</strong> restores it.</li>
+					<li>Games are assigned only to keys that exist on the device; anything that does not fit continues on the next pages.</li>
+					<li>Keys that already hold another action (Home, Multi Action, folders, other plugins) are detected and left untouched automatically. You do not need to reserve them by hand.</li>
 				</ul>
+
+				<h3>Dial screen (Galleon 100 SD, Stream Deck + and + XL)</h3>
+				<p>
+					The <strong>Games</strong> profile for devices with dials shows one game at a time
+					on the whole dial screen, using the game's <strong>cover or main image</strong>
+					(not the icon with the name). The image is drawn once and split across the
+					segments, so the Galleon's four quadrants and the Stream Deck + / + XL strip form
+					a single picture.
+				</p>
+				<ul>
+					<li><strong>Rotate</strong> any dial to show the next or previous game.</li>
+					<li><strong>Press</strong> a dial or <strong>tap</strong> the screen to launch the game shown.</li>
+					<li>The screen also advances to the next game automatically every 8 seconds; rotating resets the timer. The interval can be changed with <code>dialSlideSeconds</code> in <code>config.json</code> (between 2 and 120 seconds).</li>
+				</ul>
+				<p>
+					The dial screen has its own game, so browsing with the dials does not change the
+					keypad page.
+				</p>
+				<p>
+					If you already had the <strong>Games</strong> profile installed, import the new
+					profile from <code>profiles/</code> (or drag <strong>Game dial</strong> onto each
+					dial) so the dials get the action.
+				</p>
 			</section>
 
 			<section id="troubleshooting">
@@ -159,11 +199,14 @@
 				<ul>
 					<li><strong>Plugin does not appear</strong>: restart Stream Deck.</li>
 					<li><strong>Panel is blank</strong>: restart Stream Deck; if it persists, check the plugin log.</li>
-					<li><strong>A game is missing</strong>: press rescan. Disconnected drives are not scanned. Add it with <strong>+ Add</strong>.</li>
+					<li><strong>A game is missing</strong>: press rescan. Disconnected drives are not scanned. Add it with <strong>+ Add</strong>. If there are more games than keys, it may be on another page behind <strong>More games</strong>.</li>
+					<li><strong>A key never gets a game</strong>: the key holds another action (Home, Multi Action, folder, other plugin) and is reserved automatically.</li>
 					<li><strong>A game does not launch</strong>: try <strong>Open</strong>; some games need their launcher. Add the shortcut manually.</li>
-					<li><strong>Icon or cover missing</strong>: reopen the profile; if it persists, report it.</li>
+					<li><strong>Icon or cover missing</strong>: delete <code>%LOCALAPPDATA%\GameLauncherSD\artwork</code> and reopen the profile. New Steam releases take their art from the local Steam library cache until Steam publishes it.</li>
 					<li><strong>Page navigation missing</strong>: it only appears when there are more games than keys.</li>
+					<li><strong>Dial screen shows no game</strong>: import the updated <strong>Games</strong> profile or drag <strong>Game dial</strong> onto each dial.</li>
 					<li><strong>Profile does not switch</strong>: pick it again in <strong>After launch</strong>, restart Stream Deck once and test. If it still fails, try another profile.</li>
+					<li><strong>PowerShell blocked</strong>: a GPO can block the registry scan and the file picker; Steam, Epic and Riot keep working.</li>
 				</ul>
 			</section>
 
@@ -171,7 +214,7 @@
 				<h2>Notes</h2>
 				<ul>
 					<li>The plugin only launches games; it does not modify them.</li>
-					<li>The plugin does not change the dials: the target profile uses whatever dial actions you configured there.</li>
+					<li>After a profile switch, Game Launcher does not change the dials of the target profile: it uses whatever dial actions you configured there.</li>
 					<li>Uninstalling the plugin does not delete the linked profiles. Use <strong>Unlink</strong> if you want to remove the mark from a profile.</li>
 					<li>Profiles cover every hardware keypad model. Stream Deck Mobile, Virtual Stream Deck and Pedal use variable or non-key layouts; add the <strong>Launch game</strong> action manually.</li>
 					<li>Tested with Stream Deck 7.6.1 and the Galleon 100 SD; profiles for the rest of the keypad models are included.</li>

@@ -1,7 +1,7 @@
 # Privacy Policy
 
 **Game Launcher for Stream Deck**  
-Effective date: November 29, 2026
+Effective date: December 4, 2026
 
 Game Launcher does not collect, store, transmit, or sell personal data. There is
 no account, no sign-in, no analytics, and no telemetry.
@@ -34,9 +34,11 @@ not read your keys, icons or settings, and nothing is sent off the device. Use
 ## Network requests
 
 The plugin downloads game cover images from the public Steam CDN
-(`cdn.cloudflare.steamstatic.com`). Those requests contain the Steam app ID of
-the game whose cover is being fetched, as any web request would. No cookies,
-identifiers, or personal data are sent, and no other servers are contacted.
+(`cdn.cloudflare.steamstatic.com`). For games from other stores that do not
+include a cover, it searches the public Steam catalog by game name
+(`store.steampowered.com`) to find one. Those requests contain the game name, as
+any web search request would. No cookies, identifiers, or personal data are
+sent, and no other servers are contacted.
 
 ## Data deletion
 

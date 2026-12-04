@@ -17,18 +17,33 @@ does not appear, import the matching `Games*.streamDeckProfile` from the plugin'
 2. Choose the **Games** profile in Stream Deck.
 3. The keys fill themselves with the detected games.
 
+On devices with a dial screen (Galleon 100 SD, Stream Deck + and + XL), the
+**Games** profile also shows one game at a time on the dial screen. Rotate a
+dial to browse and press or tap to launch.
+
 ## Common issues
 
 - **No games found**: press **Rescan games**. Games on a disconnected drive are
   not detected.
 - **A game does not launch**: use **Open** to test it. Some games need their
   launcher; add the shortcut manually.
-- **A game is missing**: add it with **+ Add .exe or shortcut**.
+- **A game is missing**: add it with **+ Add .exe or shortcut**. If there are
+  more games than keys, it may be on another page behind **More games**.
+- **A key never gets a game**: the key holds another action (Home, Multi Action,
+  folder, other plugin) and is reserved automatically. Game Launcher does not
+  replace it.
 - **More games than keys**: use the **More games** key to change pages.
+- **The dial screen shows no game**: import the updated **Games** profile or drag
+  **Game dial** onto each dial.
+- **An icon or cover is missing**: delete `%LOCALAPPDATA%\GameLauncherSD\artwork`
+  and reopen the profile. New Steam releases use the local Steam library cache
+  until Steam publishes the artwork.
 - **The profile does not switch**: choose it again in **After launch**, restart
   Stream Deck once and test. If it still fails, try another profile.
 - **The panel is blank**: restart Stream Deck and check the plugin log at
   `%APPDATA%\Elgato\StreamDeck\Plugins\com.frmjar.gamelauncher.sdPlugin\logs\`.
+- **PowerShell is blocked**: a GPO can stop the registry scan and the file
+  picker; Steam, Epic and Riot Games keep working.
 - **The plugin does not appear**: restart Stream Deck.
 
 ## Report a problem
